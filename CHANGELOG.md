@@ -8,6 +8,8 @@
 
 ### 🐛 Fixes
 
+- An idle tunnel no longer keeps its Durable Object awake: the Worker uses the WebSocket Hibernation API, so a connected client with no traffic stops billing Durable Objects duration.
+- Replacing a tunnel client no longer fails the new client's requests when the old connection finishes closing.
 - Overlapping requests no longer receive each other's responses: messages now carry a request id. Update the tunnel client together with the Worker.
 
 ### 🔒 Security
