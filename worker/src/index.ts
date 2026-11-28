@@ -99,8 +99,6 @@ export class MyDurableObject extends DurableObject {
   }
 
   async proxy(request: Request): Promise<Response> {
-    this.requests++;
-    this.ctx.storage.put("requests", this.requests);
     console.info("proxying request", request.url);
     const socket = this.connectedClient();
     if (!socket) {
@@ -108,6 +106,9 @@ export class MyDurableObject extends DurableObject {
         status: 502,
       });
     }
+    // Only an authenticated client's tunnel gets storage; any id can hit /proxy.
+    this.requests++;
+    this.ctx.storage.put("requests", this.requests);
 
     const bodyHex = request.body ? toHex(await request.bytes()) : undefined;
 
